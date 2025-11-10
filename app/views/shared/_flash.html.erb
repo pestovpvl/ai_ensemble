@@ -1,0 +1,7 @@
+<% flash.each do |type, message| %>
+  <% next if message.blank? %>
+  <div class="flash <%= type %>">
+    <span><%= message %></span>
+    <span>✦</span>
+  </div>
+<% end %>

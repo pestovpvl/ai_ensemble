@@ -1,2 +1,30 @@
-<h1>ChatSessions#show</h1>
-<p>Find me in app/views/chat_sessions/show.html.erb</p>
+<section class="section-title">
+  <h2><%= @chat_session.title %></h2>
+  <div class="hero__actions">
+    <%= link_to "Назад к списку", chat_sessions_path, class: "btn btn-ghost" %>
+    <%= link_to "Дашборд", dashboard_path, class: "btn" %>
+  </div>
+</section>
+
+<div class="chat-layout">
+  <div class="card">
+    <div class="chat-feed">
+      <% if @messages.any? %>
+        <%= render partial: "chat_messages/message", collection: @messages, as: :message %>
+      <% else %>
+        <div class="empty-state">Пока нет сообщений — задайте первый вопрос ансамблю.</div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Отправить запрос</h3>
+    <%= form_with model: [@chat_session, @chat_message], url: chat_session_chat_messages_path(@chat_session), class: "form" do |f| %>
+      <div>
+        <%= f.label :content, "Сообщение" %>
+        <%= f.text_area :content, placeholder: "Расскажите, что нужно сделать…" %>
+      </div>
+      <%= f.submit "Отправить", class: "btn btn-primary" %>
+    <% end %>
+  </div>
+</div>

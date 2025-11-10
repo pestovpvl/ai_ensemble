@@ -1,0 +1,23 @@
+<nav class="navbar">
+  <div class="navbar__brand">
+    <%= link_to root_path do %>
+      AI Ensemble
+    <% end %>
+    <span class="badge">beta</span>
+  </div>
+
+  <div class="nav-links">
+    <%= link_to "Главная", root_path, class: "btn btn-ghost" %>
+
+    <% if signed_in? %>
+      <%= link_to "Дашборд", dashboard_path, class: "btn btn-ghost" %>
+      <%= link_to "Сессии", chat_sessions_path, class: "btn btn-ghost" %>
+      <%= link_to "Провайдеры", ai_providers_path, class: "btn btn-ghost" %>
+      <span class="badge">👋 <%= current_user.display_handle %></span>
+      <%= button_to "Выйти", logout_path, method: :delete, class: "btn btn-danger", form: { data: { turbo: false } } %>
+    <% else %>
+      <%= link_to "Войти", login_path, class: "btn btn-ghost" %>
+      <%= link_to "Регистрация", signup_path, class: "btn btn-primary" %>
+    <% end %>
+  </div>
+</nav>

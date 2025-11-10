@@ -1,13 +1,44 @@
 class AiProvidersController < ApplicationController
+  before_action :require_login
+  before_action :set_ai_provider, only: :destroy
+
   def index
+    @ai_providers = current_user.ai_providers.includes(:api_key).order(created_at: :desc)
   end
 
   def new
+    @ai_provider = current_user.ai_providers.build
+    @ai_provider.build_api_key
   end
 
   def create
+    @ai_provider = current_user.ai_providers.build(ai_provider_params)
+    @ai_provider.build_api_key unless @ai_provider.api_key
+
+    if @ai_provider.save
+      redirect_to ai_providers_path, notice: "Новый провайдер подключён."
+    else
+      render :new, status: :unprocessable_entity
+    end
   end
 
   def destroy
+    @ai_provider.destroy
+    redirect_to ai_providers_path, notice: "Провайдер удалён."
+  end
+
+  private
+
+  def set_ai_provider
+    @ai_provider = current_user.ai_providers.find(params[:id])
+  end
+
+  def ai_provider_params
+    params.require(:ai_provider).permit(
+      :name,
+      :api_endpoint,
+      :model_identifier,
+      api_key_attributes: %i[id key _destroy]
+    )
   end
 end

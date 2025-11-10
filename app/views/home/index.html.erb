@@ -1,2 +1,89 @@
-<h1>Home#index</h1>
-<p>Find me in app/views/home/index.html.erb</p>
+<% stats = @public_stats || {} %>
+
+<section class="hero">
+  <span class="badge">multi-agent orchestration</span>
+  <h1>AI Ensemble — ансамбль моделей, который сам объясняет свои решения.</h1>
+  <p>
+    Проект демонстрирует, как можно отправлять один и тот же запрос в несколько LLM, собирать промежуточные ответы и
+    возвращать пользователю прозрачный, аргументированный результат от оркестратора.
+  </p>
+  <div class="hero__actions">
+    <%= link_to(signed_in? ? "Открыть дашборд" : "Создать аккаунт", signed_in? ? dashboard_path : signup_path, class: "btn btn-primary") %>
+    <%= link_to "Посмотреть сессии", chat_sessions_path, class: "btn" %>
+  </div>
+</section>
+
+<div class="grid grid-3" style="margin-top: 20px;">
+  <div class="card">
+    <p class="stat-label">Подключенных провайдеров</p>
+    <p class="stat-value"><%= stats[:providers] || 0 %></p>
+  </div>
+  <div class="card">
+    <p class="stat-label">Активных сессий</p>
+    <p class="stat-value"><%= stats[:sessions] || 0 %></p>
+  </div>
+  <div class="card">
+    <p class="stat-label">Сообщений в истории</p>
+    <p class="stat-value"><%= stats[:messages] || 0 %></p>
+  </div>
+</div>
+
+<section class="section-title">
+  <h2>Зачем ансамбль?</h2>
+  <p class="stat-label">каждый агент решает подзадачу, оркестратор — объясняет результат</p>
+</section>
+
+<div class="grid grid-3">
+  <div class="card">
+    <p class="stat-label">Параллельная работа</p>
+    <p>
+      Вы подключаете нужное количество LLM-провайдеров — платформа отправляет запросы асинхронно и контролирует тайминги.
+    </p>
+  </div>
+  <div class="card">
+    <p class="stat-label">Агрегация</p>
+    <p>
+      Специальный «главный агент» получает ответы, отмечает совпадения и противоречия и формирует единый ответ.
+    </p>
+  </div>
+  <div class="card">
+    <p class="stat-label">Прозрачный отчёт</p>
+    <p>
+      Пользователь видит дорожку: какие агенты участвовали, какие аргументы были взяты за основу, что попало в итог.
+    </p>
+  </div>
+</div>
+
+<section class="section-title">
+  <h2>План MVP</h2>
+</section>
+
+<div class="grid grid-2">
+  <div class="card">
+    <h3>Фичи</h3>
+    <ul class="features-list">
+      <li>Подключение любых LLM через API ключи.</li>
+      <li>Асинхронные worker-агенты (Redis + Sidekiq).</li>
+      <li>Оркестратор, который умеет объяснять вывод.</li>
+      <li>UI с чатами, статусами и логами каждого агента.</li>
+      <li>Экспорт истории запросов.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Процесс</h3>
+    <div class="timeline">
+      <div class="timeline__item">
+        <strong>1. Подготовка провайдеров</strong>
+        <p class="stat-label">добавьте ключи OpenAI, Anthropic, Gemini и др.</p>
+      </div>
+      <div class="timeline__item">
+        <strong>2. Запуск сессии</strong>
+        <p class="stat-label">орchestrator отправляет задачу сразу всем агентам.</p>
+      </div>
+      <div class="timeline__item">
+        <strong>3. Сбор решения</strong>
+        <p class="stat-label">каждый агент оставляет заметки, итог хранится в истории.</p>
+      </div>
+    </div>
+  </div>
+</div>

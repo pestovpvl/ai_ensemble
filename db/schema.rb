@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_11_10_023604) do
+ActiveRecord::Schema[8.0].define(version: 2025_11_10_040000) do
   create_table "ai_providers", force: :cascade do |t|
     t.string "name"
     t.string "api_endpoint"
@@ -23,11 +23,11 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_10_023604) do
 
   create_table "api_keys", force: :cascade do |t|
     t.string "encrypted_key"
-    t.integer "provider_id", null: false
+    t.integer "ai_provider_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "key"
-    t.index ["provider_id"], name: "index_api_keys_on_provider_id"
+    t.index ["ai_provider_id"], name: "index_api_keys_on_ai_provider_id"
   end
 
   create_table "chat_messages", force: :cascade do |t|
@@ -56,7 +56,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_10_023604) do
   end
 
   add_foreign_key "ai_providers", "users"
-  add_foreign_key "api_keys", "providers"
+  add_foreign_key "api_keys", "ai_providers"
   add_foreign_key "chat_messages", "chat_sessions"
   add_foreign_key "chat_sessions", "users"
 end

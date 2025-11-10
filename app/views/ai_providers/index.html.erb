@@ -1,2 +1,37 @@
-<h1>AiProviders#index</h1>
-<p>Find me in app/views/ai_providers/index.html.erb</p>
+<section class="section-title">
+  <h2>Подключенные провайдеры</h2>
+  <%= link_to "Добавить провайдера", new_ai_provider_path, class: "btn btn-primary" %>
+</section>
+
+<div class="card">
+  <% if @ai_providers.any? %>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Название</th>
+          <th>Модель</th>
+          <th>Endpoint</th>
+          <th>API ключ</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @ai_providers.each do |provider| %>
+          <tr>
+            <td><%= provider.name %></td>
+            <td><%= provider.model_identifier.presence || "—" %></td>
+            <td><%= provider.api_endpoint.presence || "—" %></td>
+            <td><%= provider.api_key&.masked_key.presence || "не задан" %></td>
+            <td>
+              <%= button_to "Удалить", ai_provider_path(provider), method: :delete, form: { data: { turbo_confirm: "Удалить провайдера?" } }, class: "btn btn-danger" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <div class="empty-state">
+      Пока нет ни одного провайдера. Добавьте OpenAI, Anthropic или любого кастомного — ансамбль начнёт работать.
+    </div>
+  <% end %>
+</div>

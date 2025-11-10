@@ -23,6 +23,10 @@
   </head>
 
   <body>
-    <%= yield %>
+    <%= render "shared/navbar" %>
+    <%= render "shared/flash" %>
+    <main class="page">
+      <%= yield %>
+    </main>
   </body>
 </html>

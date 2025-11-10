@@ -1,0 +1,33 @@
+<div class="card auth-card">
+  <h2>Регистрация</h2>
+  <p class="stat-label">Создайте аккаунт, чтобы управлять ансамблем.</p>
+
+  <%= form_with model: @user, url: signup_path, class: "form" do |f| %>
+    <div>
+      <%= f.label :email, "Email" %>
+      <%= f.email_field :email, required: true %>
+      <% if @user.errors[:email].present? %>
+        <p class="stat-label" style="color: var(--danger); margin-top: 6px;">
+          <%= @user.errors[:email].first %>
+        </p>
+      <% end %>
+    </div>
+
+    <div>
+      <%= f.label :password, "Пароль" %>
+      <%= f.password_field :password, required: true, minlength: 8 %>
+    </div>
+
+    <div>
+      <%= f.label :password_confirmation, "Повтор пароля" %>
+      <%= f.password_field :password_confirmation, required: true %>
+    </div>
+
+    <%= f.submit "Создать аккаунт", class: "btn btn-primary" %>
+  <% end %>
+
+  <p style="margin-top: 16px;">
+    Уже есть аккаунт?
+    <%= link_to "Войти", login_path, class: "btn btn-ghost" %>
+  </p>
+</div>

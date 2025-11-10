@@ -1,2 +1,98 @@
-<h1>Dashboard#index</h1>
-<p>Find me in app/views/dashboard/index.html.erb</p>
+<section class="section-title">
+  <h2>Привет, <%= current_user.display_handle %>!</h2>
+  <%= link_to "Новая сессия", chat_sessions_path, class: "btn btn-primary" %>
+</section>
+
+<div class="grid grid-3">
+  <div class="card">
+    <p class="stat-label">Провайдеры</p>
+    <p class="stat-value"><%= @stats[:providers] %></p>
+    <p class="stat-label">подключено моделей</p>
+  </div>
+  <div class="card">
+    <p class="stat-label">Сессии</p>
+    <p class="stat-value"><%= @stats[:sessions] %></p>
+    <p class="stat-label">в истории</p>
+  </div>
+  <div class="card">
+    <p class="stat-label">Сообщения</p>
+    <p class="stat-value"><%= @stats[:messages] %></p>
+    <p class="stat-label">логов ансамбля</p>
+  </div>
+</div>
+
+<div class="grid grid-2" style="margin-top: 32px;">
+  <div class="card">
+    <div class="section-title" style="margin-top: 0; margin-bottom: 12px;">
+      <h3>Подключенные провайдеры</h3>
+      <%= link_to "Добавить", new_ai_provider_path, class: "btn btn-ghost" %>
+    </div>
+    <% if @ai_providers.any? %>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Название</th>
+            <th>Модель</th>
+            <th>API</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @ai_providers.each do |provider| %>
+            <tr>
+              <td><%= provider.name %></td>
+              <td><%= provider.model_identifier.presence || "—" %></td>
+              <td><%= provider.api_endpoint.presence || "—" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <div class="empty-state">
+        Добавьте хотя бы одного провайдера, чтобы запустить ансамбль.
+      </div>
+    <% end %>
+  </div>
+
+  <div class="card">
+    <div class="section-title" style="margin-top: 0; margin-bottom: 12px;">
+      <h3>Последние сессии</h3>
+      <%= link_to "Все", chat_sessions_path, class: "btn btn-ghost" %>
+    </div>
+    <% if @chat_sessions.any? %>
+      <ul class="features-list">
+        <% @chat_sessions.first(5).each do |session| %>
+          <li>
+            <strong><%= link_to session.title, chat_session_path(session) %></strong><br>
+              <span class="stat-label">
+              Сообщений: <%= session.chat_messages.size %> · Обновлено <%= session.updated_at.strftime("%d %b %H:%M") %>
+              </span>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <div class="empty-state">
+        Сессии ещё не запускались — начните новую.
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<div class="card" style="margin-top: 32px;">
+  <div class="section-title" style="margin-top: 0;">
+    <h3>Свежие сообщения ансамбля</h3>
+  </div>
+  <% if @latest_messages.any? %>
+    <div class="chat-feed" style="max-height: none;">
+      <% @latest_messages.each do |message| %>
+        <div class="message message--<%= message.role %>">
+          <small><%= message.role.upcase %> · <%= message.created_at.strftime("%d %b %H:%M") %></small>
+          <%= simple_format message.content %>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      Журнал сообщений пуст — пришло время задать первый вопрос.
+    </div>
+  <% end %>
+</div>

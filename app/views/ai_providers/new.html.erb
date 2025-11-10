@@ -1,2 +1,8 @@
-<h1>AiProviders#new</h1>
-<p>Find me in app/views/ai_providers/new.html.erb</p>
+<section class="section-title">
+  <h2>Новый провайдер</h2>
+  <%= link_to "Назад", ai_providers_path, class: "btn btn-ghost" %>
+</section>
+
+<div class="card">
+  <%= render "form" %>
+</div>

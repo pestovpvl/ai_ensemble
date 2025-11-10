@@ -1,0 +1,4 @@
+<div class="message message--<%= message.role %>">
+  <small><%= message_role_label(message) %> · <%= message.created_at.strftime("%d %b %H:%M") %></small>
+  <%= simple_format(message.content) %>
+</div>

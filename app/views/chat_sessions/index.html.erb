@@ -1,2 +1,40 @@
-<h1>ChatSessions#index</h1>
-<p>Find me in app/views/chat_sessions/index.html.erb</p>
+<section class="section-title">
+  <h2>Сессии</h2>
+  <p class="stat-label">Оркестрации запросов и ответы ансамбля</p>
+</section>
+
+<div class="grid grid-2">
+  <div class="card">
+    <h3>История</h3>
+    <% if @chat_sessions.any? %>
+      <ul class="features-list">
+        <% @chat_sessions.each do |session| %>
+          <li>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+              <div>
+                <strong><%= link_to session.title, chat_session_path(session) %></strong><br>
+                <span class="stat-label">
+                  Сообщений: <%= session.chat_messages.size %> · Обновлено <%= session.updated_at.strftime("%d %b %H:%M") %>
+                </span>
+              </div>
+              <%= button_to "Удалить", chat_session_path(session), method: :delete, form: { data: { turbo_confirm: "Удалить сессию?" } }, class: "btn btn-danger" %>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <div class="empty-state">История пуста — создайте первую сессию.</div>
+    <% end %>
+  </div>
+
+  <div class="card">
+    <h3>Новая сессия</h3>
+    <%= form_with model: @new_chat_session, url: chat_sessions_path, class: "form" do |f| %>
+      <div>
+        <%= f.label :title, "Название" %>
+        <%= f.text_field :title, placeholder: "Например, «План релиза 0.1»" %>
+      </div>
+      <%= f.submit "Создать", class: "btn btn-primary" %>
+    <% end %>
+  </div>
+</div>
