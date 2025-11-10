@@ -1,4 +1,15 @@
 Rails.application.routes.draw do
+  get "chat_messages/create"
+  get "chat_sessions/index"
+  get "chat_sessions/show"
+  get "chat_sessions/create"
+  get "chat_sessions/destroy"
+  get "home/index"
+  get "dashboard/index"
+  get "ai_providers/index"
+  get "ai_providers/new"
+  get "ai_providers/create"
+  get "ai_providers/destroy"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
