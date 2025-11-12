@@ -9,7 +9,7 @@ Rails.application.routes.draw do
   delete "logout", to: "sessions#destroy"
   get "dashboard", to: "dashboard#index"
 
-  resources :ai_providers, only: %i[index new create destroy]
+  resources :ai_providers, only: %i[index new create edit update destroy]
 
   resources :chat_sessions, only: %i[index show create destroy] do
     resources :chat_messages, only: :create

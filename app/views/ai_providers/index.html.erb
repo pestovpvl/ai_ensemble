@@ -23,7 +23,10 @@
             <td><%= provider.api_endpoint.presence || "—" %></td>
             <td><%= provider.api_key&.masked_key.presence || "не задан" %></td>
             <td>
-              <%= button_to "Удалить", ai_provider_path(provider), method: :delete, form: { data: { turbo_confirm: "Удалить провайдера?" } }, class: "btn btn-danger" %>
+              <div style="display:flex; gap:8px;">
+                <%= link_to "Редактировать", edit_ai_provider_path(provider), class: "btn btn-ghost" %>
+                <%= button_to "Удалить", ai_provider_path(provider), method: :delete, form: { data: { turbo_confirm: "Удалить провайдера?" } }, class: "btn btn-danger" %>
+              </div>
             </td>
           </tr>
         <% end %>

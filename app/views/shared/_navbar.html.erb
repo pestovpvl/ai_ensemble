@@ -9,6 +9,10 @@
   <div class="nav-links">
     <%= link_to "Главная", root_path, class: "btn btn-ghost" %>
 
+    <button class="btn btn-ghost" data-controller="theme" data-action="click->theme#toggle">
+      🌙 Светлая тема
+    </button>
+
     <% if signed_in? %>
       <%= link_to "Дашборд", dashboard_path, class: "btn btn-ghost" %>
       <%= link_to "Сессии", chat_sessions_path, class: "btn btn-ghost" %>

@@ -1,4 +1,6 @@
-<%= form_with model: @ai_provider, class: "form" do |f| %>
+<% provider = local_assigns.fetch(:ai_provider, @ai_provider) %>
+
+<%= form_with model: provider, class: "form" do |f| %>
   <div>
     <%= f.label :name, "Название провайдера" %>
     <%= f.text_field :name, placeholder: "OpenAI, Anthropic…" %>

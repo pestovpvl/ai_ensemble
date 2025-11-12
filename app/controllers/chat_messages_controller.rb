@@ -27,14 +27,14 @@ class ChatMessagesController < ApplicationController
   end
 
   def orchestrate_ensemble
-    simulator = Chat::EnsembleSimulator.new(
+    orchestrator = Chat::EnsembleOrchestrator.new(
       prompt: @chat_message.content,
       providers: current_user.ai_providers
     )
 
-    result = simulator.call
+    result = orchestrator.call
 
-    result.agent_messages.each do |agent_message|
+    Array(result[:agent_messages]).each do |agent_message|
       @chat_session.chat_messages.create!(
         role: "agent",
         content: agent_message[:content]
@@ -43,7 +43,7 @@ class ChatMessagesController < ApplicationController
 
     @chat_session.chat_messages.create!(
       role: "ensemble",
-      content: result.ensemble_message[:content]
+      content: result[:ensemble_message][:content]
     )
     true
   rescue StandardError => e
