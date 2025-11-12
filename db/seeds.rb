@@ -7,10 +7,10 @@ if demo_user.new_record?
 end
 
 unless demo_user.ai_providers.exists?
-  %w[OpenAI Anthropic Gemini].each_with_index do |name, index|
+  %w[ OpenAI Anthropic Gemini ].each_with_index do |name, index|
     provider = demo_user.ai_providers.create!(
       name: name,
-      model_identifier: %w[gpt-4.1 claude-3.5 gemini-1.5][index],
+      model_identifier: %w[ gpt-4.1 claude-3.5 gemini-1.5 ][index],
       api_endpoint: "https://api.example.com/#{name.downcase}"
     )
     provider.create_api_key!(key: "demo-#{name.downcase}-key")

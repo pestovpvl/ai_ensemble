@@ -1,5 +1,5 @@
 class ChatMessage < ApplicationRecord
-  ROLES = %w[user agent ensemble system].freeze
+  ROLES = %w[ user agent ensemble system ].freeze
 
   belongs_to :chat_session
 
