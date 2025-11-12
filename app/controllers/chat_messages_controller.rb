@@ -29,6 +29,7 @@ class ChatMessagesController < ApplicationController
   def orchestrate_ensemble
     orchestrator = Chat::EnsembleOrchestrator.new(
       prompt: @chat_message.content,
+      conversation: @chat_session.chat_messages.chronologically.map { |msg| { role: msg.role, content: msg.content } },
       providers: current_user.ai_providers
     )
 

@@ -2,9 +2,15 @@ module Chat
   class EnsembleOrchestrator
     Result = Struct.new(:agent_messages, :ensemble_message, keyword_init: true)
 
-    def initialize(prompt:, providers:)
+    def initialize(prompt:, providers:, conversation: [])
       @prompt = prompt.to_s.strip
       @providers = Array(providers)
+      @conversation = Array(conversation).map do |message|
+        {
+          role: message[:role].to_s,
+          content: message[:content].to_s
+        }
+      end
     end
 
     def call
@@ -13,7 +19,15 @@ module Chat
       clients = build_clients
       return simulator.call if clients.empty?
 
-      agent_messages = clients.map { |client| format_agent_response(client.call(prompt)) }
+      agent_messages = clients.map do |client|
+        format_agent_response(
+          client.call(
+            prompt,
+            conversation: conversation,
+            system_prompt: "You are a concise AI collaborator. Respond with actionable, structured recommendations."
+          )
+        )
+      end
       final_message = build_ensemble_message(agent_messages, clients.first)
 
       Result.new(
@@ -27,7 +41,7 @@ module Chat
 
     private
 
-    attr_reader :prompt, :providers
+    attr_reader :prompt, :providers, :conversation
 
     def build_clients
       providers
@@ -58,7 +72,8 @@ module Chat
       if aggregator_client
         response = aggregator_client.call(
           summary_prompt,
-          system_prompt: "You are the ensemble orchestrator. Merge agent notes into a single, clear action plan."
+          system_prompt: "You are the ensemble orchestrator. Merge agent notes into a single, clear action plan.",
+          conversation: conversation
         )
 
         {

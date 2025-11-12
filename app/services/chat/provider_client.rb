@@ -15,11 +15,13 @@ module Chat
       @key = provider.api_key&.key.to_s
     end
 
-    def call(prompt, system_prompt: DEFAULT_SYSTEM_PROMPT)
+    def call(prompt, system_prompt: DEFAULT_SYSTEM_PROMPT, conversation: [])
       raise ArgumentError, "prompt can't be blank" if prompt.blank?
       raise ArgumentError, "API key missing for #{provider.name}" if key.blank?
 
-      response_payload = dispatch(prompt, system_prompt)
+      normalized_conversation = normalize_conversation(conversation, prompt)
+
+      response_payload = dispatch(prompt, system_prompt, normalized_conversation)
       Response.new(
         provider_name: provider.name,
         model: provider.model_identifier,
@@ -41,25 +43,25 @@ module Chat
 
     attr_reader :provider, :key
 
-    def dispatch(prompt, system_prompt)
+    def dispatch(_prompt, system_prompt, conversation)
       case vendor
       when :openai
-        call_openai(prompt, system_prompt)
+        call_openai(system_prompt, conversation)
       when :anthropic
-        call_anthropic(prompt, system_prompt)
+        call_anthropic(system_prompt, conversation)
       when :gemini
-        call_gemini(prompt, system_prompt)
+        call_gemini(system_prompt, conversation)
       else
-        call_generic(prompt, system_prompt)
+        call_generic(system_prompt, conversation)
       end
     end
 
-    def call_openai(prompt, system_prompt)
+    def call_openai(system_prompt, conversation)
       url = provider.api_endpoint.presence || OPENAI_DEFAULT_ENDPOINT
       model = provider.model_identifier.presence || "gpt-4o-mini"
 
       if responses_api?(url, model)
-        body = build_openai_responses_body(model, prompt, system_prompt)
+        body = build_openai_responses_body(model, system_prompt, conversation)
         response = post_json(url, body)
         ensure_success!(response)
         message = extract_openai_responses_text(response)
@@ -67,10 +69,7 @@ module Chat
         body = {
           model: model,
           temperature: 0.25,
-          messages: [
-            { role: "system", content: system_prompt },
-            { role: "user", content: prompt }
-          ]
+          messages: build_openai_messages(system_prompt, conversation)
         }
         response = post_json(url, body)
         ensure_success!(response)
@@ -80,13 +79,13 @@ module Chat
       { content: message.strip, raw: response }
     end
 
-    def call_anthropic(prompt, system_prompt)
+    def call_anthropic(system_prompt, conversation)
       url = provider.api_endpoint.presence || ANTHROPIC_DEFAULT_ENDPOINT
       body = {
         model: provider.model_identifier.presence || "claude-3-5-sonnet-20241022",
         max_tokens: 800,
         temperature: 0.2,
-        messages: [{ role: "user", content: prompt }],
+        messages: build_anthropic_messages(conversation),
         system: system_prompt
       }
 
@@ -106,20 +105,13 @@ module Chat
       { content: message.strip, raw: response }
     end
 
-    def call_gemini(prompt, system_prompt)
+    def call_gemini(system_prompt, conversation)
       model = provider.model_identifier.presence || "gemini-1.5-pro"
       base_url = provider.api_endpoint.presence || GEMINI_DEFAULT_ENDPOINT
       url = "#{base_url}/models/#{model}:generateContent?key=#{key}"
 
       body = {
-        contents: [
-          {
-            role: "user",
-            parts: [
-              { text: "#{system_prompt}\n\nUser prompt:\n#{prompt}" }
-            ]
-          }
-        ],
+        contents: build_gemini_contents(system_prompt, conversation),
         safetySettings: [],
         generationConfig: { temperature: 0.3 }
       }
@@ -139,15 +131,12 @@ module Chat
       { content: text.strip, raw: response }
     end
 
-    def call_generic(prompt, system_prompt)
+    def call_generic(system_prompt, conversation)
       url = provider.api_endpoint.presence || OPENAI_DEFAULT_ENDPOINT
 
       body = {
         model: provider.model_identifier.presence || "gpt-4o-mini",
-        messages: [
-          { role: "system", content: system_prompt },
-          { role: "user", content: prompt }
-        ]
+        messages: build_openai_messages(system_prompt, conversation)
       }
 
       response = post_json(url, body)
@@ -165,7 +154,7 @@ module Chat
       )
     end
 
-    def ensure_success!(response)
+  def ensure_success!(response)
       return if response.success?
 
       raise "Provider returned #{response.code}: #{response.body}"
@@ -175,23 +164,10 @@ module Chat
       url.include?("/responses") || url == OPENAI_RESPONSES_ENDPOINT || model.to_s.start_with?("o")
     end
 
-    def build_openai_responses_body(model, prompt, system_prompt)
+    def build_openai_responses_body(model, system_prompt, conversation)
       {
         model: model,
-        input: [
-          {
-            role: "system",
-            content: [
-              { type: "input_text", text: system_prompt }
-            ]
-          },
-          {
-            role: "user",
-            content: [
-              { type: "input_text", text: prompt }
-            ]
-          }
-        ],
+        input: build_responses_input(system_prompt, conversation),
         temperature: 0.2
       }
     end
@@ -210,6 +186,112 @@ module Chat
       return "No response from OpenAI" if texts.empty?
 
       texts.join("\n\n")
+    end
+
+    def normalize_conversation(conversation, prompt)
+      normalized = Array(conversation).map do |message|
+        content = message[:content].to_s.strip
+        next if content.blank?
+
+        {
+          role: (message[:role].presence || "user").to_s,
+          content: content
+        }
+      end.compact
+
+      return normalized unless normalized.empty?
+
+      [{ role: "user", content: prompt }]
+    end
+
+    def build_openai_messages(system_prompt, conversation)
+      messages = []
+      messages << { role: "system", content: system_prompt } if system_prompt.present?
+      conversation.each do |message|
+        messages << {
+          role: map_role_for_openai(message[:role]),
+          content: message[:content]
+        }
+      end
+      messages
+    end
+
+    def build_responses_input(system_prompt, conversation)
+      input = []
+      if system_prompt.present?
+        input << {
+          role: "system",
+          content: [{ type: "input_text", text: system_prompt }]
+        }
+      end
+      conversation.each do |message|
+        input << {
+          role: map_role_for_openai(message[:role]),
+          content: [
+            {
+              type: responses_content_type(message[:role]),
+              text: message[:content]
+            }
+          ]
+        }
+      end
+      input
+    end
+
+    def responses_content_type(role)
+      role == "user" || role == "system" ? "input_text" : "output_text"
+    end
+
+    def build_anthropic_messages(conversation)
+      entries = conversation.map do |message|
+        next if message[:role] == "system"
+
+        {
+          role: message[:role] == "user" ? "user" : "assistant",
+          content: message[:content]
+        }
+      end.compact
+
+      if entries.empty?
+        last_message = conversation.last || { role: "user", content: "" }
+        entries << {
+          role: last_message[:role] == "user" ? "user" : "assistant",
+          content: last_message[:content]
+        }
+      end
+
+      entries
+    end
+
+    def build_gemini_contents(system_prompt, conversation)
+      contents = []
+      if system_prompt.present?
+        contents << {
+          role: "user",
+          parts: [{ text: "Инструкции системы: #{system_prompt}" }]
+        }
+      end
+
+      conversation.each do |message|
+        contents << {
+          role: gemini_role(message[:role]),
+          parts: [{ text: message[:content] }]
+        }
+      end
+
+      contents
+    end
+
+    def gemini_role(role)
+      role == "user" ? "user" : "model"
+    end
+
+    def map_role_for_openai(role)
+      case role
+      when "user" then "user"
+      when "system" then "system"
+      else "assistant"
+      end
     end
 
     def vendor
