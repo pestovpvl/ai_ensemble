@@ -1,4 +1,18 @@
-<div class="message message--<%= message.role %>">
-  <small><%= message_role_label(message) %> · <%= message.created_at.strftime("%d %b %H:%M") %></small>
-  <%= simple_format(message.content) %>
-</div>
+<% if message.role == "agent" %>
+  <details class="message message--agent collapsible <%= agent_message_css(message) %>">
+    <summary>
+      <div class="message__summary">
+        <span><%= agent_summary_title(message) %></span>
+        <span><%= message.created_at.strftime("%d %b %H:%M") %></span>
+      </div>
+    </summary>
+    <div class="message__body">
+      <%= simple_format(message.content) %>
+    </div>
+  </details>
+<% else %>
+  <div class="message message--<%= message.role %>">
+    <small><%= message_role_label(message) %> · <%= message.created_at.strftime("%d %b %H:%M") %></small>
+    <%= simple_format(message.content) %>
+  </div>
+<% end %>
