@@ -8,7 +8,7 @@
 
 <div class="chat-layout">
   <div class="card">
-    <div class="chat-feed">
+    <div class="chat-feed" data-controller="autoscroll">
       <% if @messages.any? %>
         <%= render partial: "chat_messages/message", collection: @messages, as: :message %>
       <% else %>
@@ -19,10 +19,10 @@
 
   <div class="card">
     <h3>Отправить запрос</h3>
-    <%= form_with model: [@chat_session, @chat_message], url: chat_session_chat_messages_path(@chat_session), class: "form" do |f| %>
+    <%= form_with model: [@chat_session, @chat_message], url: chat_session_chat_messages_path(@chat_session), class: "form", data: { controller: "submit-on-enter" } do |f| %>
       <div>
         <%= f.label :content, "Сообщение" %>
-        <%= f.text_area :content, placeholder: "Расскажите, что нужно сделать…" %>
+        <%= f.text_area :content, placeholder: "Расскажите, что нужно сделать…", data: { action: "keydown->submit-on-enter#submit" } %>
       </div>
       <%= f.submit "Отправить", class: "btn btn-primary" %>
     <% end %>
