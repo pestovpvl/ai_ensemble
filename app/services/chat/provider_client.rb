@@ -96,7 +96,7 @@ module Chat
           "anthropic-version" => "2023-06-01"
         ),
         body: body.to_json,
-        timeout: 25
+        timeout: 45
       )
 
       ensure_success!(response)
@@ -120,7 +120,7 @@ module Chat
         url,
         headers: default_json_headers,
         body: body.to_json,
-        timeout: 25
+        timeout: 45
       )
 
       ensure_success!(response)
@@ -150,7 +150,7 @@ module Chat
         url,
         headers: default_json_headers.merge("Authorization" => "Bearer #{key}"),
         body: body.to_json,
-        timeout: 25
+        timeout: 45
       )
     end
 
