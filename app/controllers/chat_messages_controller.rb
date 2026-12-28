@@ -7,7 +7,7 @@ class ChatMessagesController < ApplicationController
 
     if @chat_message.save
       if orchestrate_ensemble
-        flash[:notice] ||= "Ансамбль ответил."
+        flash[:notice] ||= t("flash.ensemble_replied")
       end
       redirect_to chat_session_path(@chat_session)
     else
@@ -49,7 +49,7 @@ class ChatMessagesController < ApplicationController
     true
   rescue StandardError => e
     Rails.logger.error("Ensemble simulator failed: #{e.message}")
-    flash[:alert] = "Не удалось сгенерировать ответ ансамбля, попробуйте ещё раз."
+    flash[:alert] = t("flash.ensemble_failed")
     false
   end
 end

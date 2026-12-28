@@ -2,87 +2,84 @@
 
 <section class="hero">
   <span class="badge">multi-agent orchestration</span>
-  <h1>AI Ensemble — ансамбль моделей, который сам объясняет свои решения.</h1>
+  <h1><%= t(".hero_title") %></h1>
   <p>
-    Проект демонстрирует, как можно отправлять один и тот же запрос в несколько LLM, собирать промежуточные ответы и
-    возвращать пользователю прозрачный, аргументированный результат от оркестратора.
+    <%= t(".hero_text") %>
   </p>
   <div class="hero__actions">
-    <%= link_to(signed_in? ? "Открыть дашборд" : "Создать аккаунт", signed_in? ? dashboard_path : signup_path, class: "btn btn-primary") %>
-    <%= link_to "Посмотреть сессии", chat_sessions_path, class: "btn" %>
+    <%= link_to(signed_in? ? t(".open_dashboard") : t(".create_account"), signed_in? ? dashboard_path : signup_path, class: "btn btn-primary") %>
+    <%= link_to t(".view_sessions"), chat_sessions_path, class: "btn" %>
   </div>
 </section>
 
 <div class="grid grid-3" style="margin-top: 20px;">
   <div class="card">
-    <p class="stat-label">Подключенных провайдеров</p>
+    <p class="stat-label"><%= t(".stat_providers") %></p>
     <p class="stat-value"><%= stats[:providers] || 0 %></p>
   </div>
   <div class="card">
-    <p class="stat-label">Активных сессий</p>
+    <p class="stat-label"><%= t(".stat_sessions") %></p>
     <p class="stat-value"><%= stats[:sessions] || 0 %></p>
   </div>
   <div class="card">
-    <p class="stat-label">Сообщений в истории</p>
+    <p class="stat-label"><%= t(".stat_messages") %></p>
     <p class="stat-value"><%= stats[:messages] || 0 %></p>
   </div>
 </div>
 
 <section class="section-title">
-  <h2>Зачем ансамбль?</h2>
-  <p class="stat-label">каждый агент решает подзадачу, оркестратор — объясняет результат</p>
+  <h2><%= t(".why_title") %></h2>
+  <p class="stat-label"><%= t(".why_subtitle") %></p>
 </section>
 
 <div class="grid grid-3">
   <div class="card">
-    <p class="stat-label">Параллельная работа</p>
+    <p class="stat-label"><%= t(".parallel_title") %></p>
     <p>
-      Вы подключаете нужное количество LLM-провайдеров — платформа отправляет запросы асинхронно и контролирует тайминги.
+      <%= t(".parallel_text") %>
     </p>
   </div>
   <div class="card">
-    <p class="stat-label">Агрегация</p>
+    <p class="stat-label"><%= t(".aggregation_title") %></p>
     <p>
-      Специальный «главный агент» получает ответы, отмечает совпадения и противоречия и формирует единый ответ.
+      <%= t(".aggregation_text") %>
     </p>
   </div>
   <div class="card">
-    <p class="stat-label">Прозрачный отчёт</p>
+    <p class="stat-label"><%= t(".report_title") %></p>
     <p>
-      Пользователь видит дорожку: какие агенты участвовали, какие аргументы были взяты за основу, что попало в итог.
+      <%= t(".report_text") %>
     </p>
   </div>
 </div>
 
 <section class="section-title">
-  <h2>План MVP</h2>
+  <h2><%= t(".mvp_title") %></h2>
 </section>
 
 <div class="grid grid-2">
   <div class="card">
-    <h3>Фичи</h3>
+    <h3><%= t(".features_title") %></h3>
     <ul class="features-list">
-      <li>Подключение любых LLM через API ключи.</li>
-      <li>Асинхронные worker-агенты (Redis + Sidekiq).</li>
-      <li>Оркестратор, который умеет объяснять вывод.</li>
-      <li>UI с чатами, статусами и логами каждого агента.</li>
-      <li>Экспорт истории запросов.</li>
+      <% t(".features").each do |feature| %>
+        <li><%= feature %></li>
+      <% end %>
     </ul>
   </div>
   <div class="card">
-    <h3>Процесс</h3>
+    <h3><%= t(".process_title") %></h3>
     <div class="timeline">
       <div class="timeline__item">
-        <strong>1. Подготовка провайдеров</strong>
-        <p class="stat-label">добавьте ключи OpenAI, Anthropic, Gemini и др.</p>
+        <strong><%= t(".step1_title") %></strong>
+        <p class="stat-label"><%= t(".step1_text") %></p>
       </div>
       <div class="timeline__item">
-        <strong>2. Запуск сессии</strong>
-        <p class="stat-label">орchestrator отправляет задачу сразу всем агентам.</p>
+        <strong><%= t(".step2_title") %></strong>
+        <p class="stat-label"><%= t(".step2_text") %></p>
       </div>
       <div class="timeline__item">
-        <strong>3. Сбор решения</strong>
-        <p class="stat-label">каждый агент оставляет заметки, итог хранится в истории.</p>
+        <strong><%= t(".step3_title") %></strong>
+        <p class="stat-label"><%= t(".step3_text") %></p>
       </div>
     </div>
   </div>

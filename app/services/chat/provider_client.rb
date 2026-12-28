@@ -201,7 +201,7 @@ module Chat
 
       return normalized unless normalized.empty?
 
-      [{ role: "user", content: prompt }]
+      [ { role: "user", content: prompt } ]
     end
 
     def build_openai_messages(system_prompt, conversation)
@@ -221,7 +221,7 @@ module Chat
       if system_prompt.present?
         input << {
           role: "system",
-          content: [{ type: "input_text", text: system_prompt }]
+          content: [ { type: "input_text", text: system_prompt } ]
         }
       end
       conversation.each do |message|
@@ -268,14 +268,14 @@ module Chat
       if system_prompt.present?
         contents << {
           role: "user",
-          parts: [{ text: "Инструкции системы: #{system_prompt}" }]
+          parts: [ { text: "System instructions: #{system_prompt}" } ]
         }
       end
 
       conversation.each do |message|
         contents << {
           role: gemini_role(message[:role]),
-          parts: [{ text: message[:content] }]
+          parts: [ { text: message[:content] } ]
         }
       end
 
@@ -310,7 +310,7 @@ module Chat
     end
 
     def fallback_message(error)
-      "⚠️ #{provider.name}: unable to produce response (#{error.message})."
+      I18n.t("chat.provider_unavailable", name: provider.name, error: error.message)
     end
   end
 end

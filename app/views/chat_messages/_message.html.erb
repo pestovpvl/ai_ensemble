@@ -3,7 +3,7 @@
     <summary>
       <div class="message__summary">
         <span><%= agent_summary_title(message) %></span>
-        <span><%= message.created_at.strftime("%d %b %H:%M") %></span>
+        <span><%= message_timestamp(message.created_at) %></span>
       </div>
     </summary>
     <div class="message__body">
@@ -12,7 +12,7 @@
   </details>
 <% else %>
   <div class="message message--<%= message.role %>">
-    <small><%= message_role_label(message) %> · <%= message.created_at.strftime("%d %b %H:%M") %></small>
+    <small><%= message_role_label(message) %> · <%= message_timestamp(message.created_at) %></small>
     <%= simple_format(message.content) %>
   </div>
 <% end %>

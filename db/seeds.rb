@@ -17,11 +17,11 @@ unless demo_user.ai_providers.exists?
   end
 end
 
-session = demo_user.chat_sessions.first_or_create!(title: "Демонстрационная сессия")
+session = demo_user.chat_sessions.first_or_create!(title: "Demo session")
 
 if session.chat_messages.empty?
-  session.chat_messages.create!(role: "user", content: "Как объяснить работу ансамбля клиенту?")
-  session.chat_messages.create!(role: "agent", content: "Агент 1: собрал требования и выделил ключевые риски.")
-  session.chat_messages.create!(role: "agent", content: "Агент 2: предложил структуру ответа и визуализацию.")
-  session.chat_messages.create!(role: "ensemble", content: "Оркестратор: объединил выводы и подготовил единый ответ.")
+  session.chat_messages.create!(role: "user", content: "How do I explain the ensemble to a client?")
+  session.chat_messages.create!(role: "agent", content: "Agent 1: gathered requirements and highlighted key risks.")
+  session.chat_messages.create!(role: "agent", content: "Agent 2: proposed an answer structure and a visualization.")
+  session.chat_messages.create!(role: "ensemble", content: "Orchestrator: merged the findings into a single answer.")
 end

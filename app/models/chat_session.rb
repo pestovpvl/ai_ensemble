@@ -14,6 +14,6 @@ class ChatSession < ApplicationRecord
     return unless user
 
     next_number = user.chat_sessions.count + 1
-    self.title = "Сессия ##{next_number}"
+    self.title = I18n.t("chat_session.default_title", number: next_number)
   end
 end

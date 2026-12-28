@@ -55,7 +55,7 @@ module Chat
         #{response.content}
       TEXT
       if response.error.present?
-        decorated_content = "#{decorated_content}\n\n⚠️ Ошибка: #{response.error}"
+        decorated_content = "#{decorated_content}\n\n#{I18n.t("chat.error_prefix")} #{response.error}"
       end
 
       {
@@ -125,17 +125,17 @@ module Chat
     end
 
     def fallback_summary(agent_messages)
-      intro = "Оркестратор не смог вызвать модель, поэтому собирает ответы вручную.\n"
+      intro = "#{I18n.t("chat.orchestrator.fallback_intro")}\n"
       insights = agent_messages.map do |message|
         "- #{message[:provider_name]}: #{message[:content].to_s.truncate(140)}"
       end.join("\n")
 
       <<~TEXT
-        #{intro}Запрос: "#{prompt}"
+        #{intro}#{I18n.t("chat.orchestrator.request", prompt: prompt)}
 
         #{insights}
 
-        Итог: выберите наиболее убедительный путь и зафиксируйте, какие шаги стоит проверить дополнительно.
+        #{I18n.t("chat.orchestrator.fallback_conclusion")}
       TEXT
     end
 
