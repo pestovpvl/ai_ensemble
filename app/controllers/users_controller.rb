@@ -11,7 +11,7 @@ class UsersController < ApplicationController
     if @user.save
       reset_session
       session[:user_id] = @user.id
-      redirect_to dashboard_path, notice: "Добро пожаловать! Аккаунт создан."
+      redirect_to dashboard_path, notice: t("flash.signed_up")
     else
       render :new, status: :unprocessable_entity
     end
@@ -26,6 +26,6 @@ class UsersController < ApplicationController
   def redirect_if_signed_in
     return unless signed_in?
 
-    redirect_to dashboard_path, notice: "Вы уже вошли в систему."
+    redirect_to dashboard_path, notice: t("flash.already_signed_in")
   end
 end

@@ -3,36 +3,6 @@ module Chat
     ProviderSnapshot = Struct.new(:name, :model_identifier, keyword_init: true)
     AgentPersona = Struct.new(:codename, :tone, :focus, :signature, keyword_init: true)
 
-    AGENT_PERSONAS = [
-      AgentPersona.new(
-        codename: "Системный архитектор",
-        tone: "методичный инженер",
-        focus: "структура решения",
-        signature: "Разложить цель на компоненты и определить ответственность агентов."
-      ),
-      AgentPersona.new(
-        codename: "Продуктовый стратег",
-        tone: "деловой прагматик",
-        focus: "ценность для пользователя",
-        signature: "Связывает технические решения с бизнес-результатом."
-      ),
-      AgentPersona.new(
-        codename: "Наблюдатель качества",
-        tone: "педантичный ревьюер",
-        focus: "риски и проверяемость",
-        signature: "Находит пробелы и добавляет механизмы обратной связи."
-      )
-    ].freeze
-
-    INSIGHT_PHRASES = [
-      "дробим задачу на короткие циклы",
-      "фиксируем метрики для каждого агента",
-      "прописываем контракты входов/выходов",
-      "готовим fallback на случай пустого ответа",
-      "оставляем трейсинг всех промежуточных шагов",
-      "делаем агрегатор объяснимым"
-    ].freeze
-
     def initialize(prompt:, providers:)
       @prompt = prompt.to_s.strip
       @providers = providers
@@ -54,27 +24,35 @@ module Chat
     attr_reader :prompt, :providers
 
     def build_agent_messages
+      personas = agent_personas
       active_agents.map.with_index do |provider_snapshot, index|
-        persona = AGENT_PERSONAS[index % AGENT_PERSONAS.length]
+        persona = personas[index % personas.length]
         compose_agent_message(provider_snapshot, persona, index)
       end
+    end
+
+    def agent_personas
+      I18n.t("chat.simulator.personas").map { |attrs| AgentPersona.new(**attrs) }
+    end
+
+    def insight_phrases
+      I18n.t("chat.simulator.insights")
     end
 
     def compose_agent_message(provider_snapshot, persona, index)
       focus_phrase = "#{persona.focus.capitalize}: #{persona.signature}"
       insight = insight_for(provider_snapshot, index)
 
-      content = <<~TEXT
-        [#{provider_snapshot.name} · #{persona.codename}]
-        Модель: #{provider_snapshot.model_identifier}. #{persona.tone.capitalize} взгляд на запрос: "#{prompt_preview(90)}".
-
-        1. #{focus_phrase}
-        2. Тактический шаг: #{insight}.
-        3. Результат для пользователя: чёткое разделение обязанностей и обратная связь по каждому агенту.
-
-        → Вердикт агента: держим основной поток решений асинхронно, а агрегатор
-        прогоняет короткий sanity-check перед тем как отдать общий ответ.
-      TEXT
+      content = I18n.t(
+        "chat.simulator.agent_message",
+        provider: provider_snapshot.name,
+        codename: persona.codename,
+        model: provider_snapshot.model_identifier,
+        tone: persona.tone.capitalize,
+        prompt: prompt_preview(90),
+        focus: focus_phrase,
+        insight: insight
+      )
 
       {
         provider_name: provider_snapshot.name,
@@ -88,26 +66,14 @@ module Chat
         "- #{message[:provider_name]}: #{message[:takeaway]}"
       end.join("\n")
 
-      <<~TEXT
-        🤝 Оркестратор ансамбля
-        Запрос: "#{prompt_preview(140)}"
-
-        #{bullets}
-
-        Общий план:
-        1. Синхронизировать агентов через очередь задач и контракты ответов.
-        2. Оставить агрегатору роль редактора: он сравнивает версии, выписывает общие инсайты и отправляет итог.
-        3. Хранить историю обмена, чтобы следующий цикл мог переиспользовать выводы.
-
-        Пользователь получит собранный ответ и прозрачный отчёт о том, как пришли к решению.
-      TEXT
+      I18n.t("chat.simulator.ensemble_message", prompt: prompt_preview(140), bullets: bullets)
     end
 
     def active_agents
       list = providers.presence || fallback_providers
       list.map do |provider|
         ProviderSnapshot.new(
-          name: provider.name || "Анонимный провайдер",
+          name: provider.name || I18n.t("chat.simulator.anonymous_provider"),
           model_identifier: provider.model_identifier.presence || "custom-model"
         )
       end
@@ -122,14 +88,15 @@ module Chat
     end
 
     def prompt_preview(limit)
-      return "без запроса" if prompt.blank?
+      return I18n.t("chat.simulator.empty_prompt") if prompt.blank?
 
       prompt.length > limit ? "#{prompt[0...limit]}…" : prompt
     end
 
     def insight_for(provider_snapshot, index)
       hash_seed = provider_snapshot.name.bytes.sum + provider_snapshot.model_identifier.bytes.sum + index
-      INSIGHT_PHRASES[hash_seed % INSIGHT_PHRASES.size]
+      phrases = insight_phrases
+      phrases[hash_seed % phrases.size]
     end
   end
 end

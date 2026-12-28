@@ -1,8 +1,8 @@
 <section class="section-title">
   <h2><%= @chat_session.title %></h2>
   <div class="hero__actions">
-    <%= link_to "Назад к списку", chat_sessions_path, class: "btn btn-ghost" %>
-    <%= link_to "Дашборд", dashboard_path, class: "btn" %>
+    <%= link_to t(".back"), chat_sessions_path, class: "btn btn-ghost" %>
+    <%= link_to t(".dashboard"), dashboard_path, class: "btn" %>
   </div>
 </section>
 
@@ -12,19 +12,19 @@
       <% if @messages.any? %>
         <%= render partial: "chat_messages/message", collection: @messages, as: :message %>
       <% else %>
-        <div class="empty-state">Пока нет сообщений — задайте первый вопрос ансамблю.</div>
+        <div class="empty-state"><%= t(".empty") %></div>
       <% end %>
     </div>
   </div>
 
   <div class="card">
-    <h3>Отправить запрос</h3>
+    <h3><%= t(".send_title") %></h3>
     <%= form_with model: [@chat_session, @chat_message], url: chat_session_chat_messages_path(@chat_session), class: "form", data: { controller: "submit-on-enter" } do |f| %>
       <div>
-        <%= f.label :content, "Сообщение" %>
-        <%= f.text_area :content, placeholder: "Расскажите, что нужно сделать…", data: { action: "keydown->submit-on-enter#submit" } %>
+        <%= f.label :content, t(".message") %>
+        <%= f.text_area :content, placeholder: t(".placeholder"), data: { action: "keydown->submit-on-enter#submit" } %>
       </div>
-      <%= f.submit "Отправить", class: "btn btn-primary" %>
+      <%= f.submit t(".submit"), class: "btn btn-primary" %>
     <% end %>
   </div>
 </div>

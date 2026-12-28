@@ -1,6 +1,6 @@
 <section class="section-title">
-  <h2>Подключенные провайдеры</h2>
-  <%= link_to "Добавить провайдера", new_ai_provider_path, class: "btn btn-primary" %>
+  <h2><%= t(".title") %></h2>
+  <%= link_to t(".add"), new_ai_provider_path, class: "btn btn-primary" %>
 </section>
 
 <div class="card">
@@ -8,10 +8,10 @@
     <table class="table">
       <thead>
         <tr>
-          <th>Название</th>
-          <th>Модель</th>
-          <th>Endpoint</th>
-          <th>API ключ</th>
+          <th><%= t(".name") %></th>
+          <th><%= t(".model") %></th>
+          <th><%= t(".endpoint") %></th>
+          <th><%= t(".api_key") %></th>
           <th></th>
         </tr>
       </thead>
@@ -21,11 +21,11 @@
             <td><%= provider.name %></td>
             <td><%= provider.model_identifier.presence || "—" %></td>
             <td><%= provider.api_endpoint.presence || "—" %></td>
-            <td><%= provider.api_key&.masked_key.presence || "не задан" %></td>
+            <td><%= provider.api_key&.masked_key.presence || t(".key_missing") %></td>
             <td>
               <div style="display:flex; gap:8px;">
-                <%= link_to "Редактировать", edit_ai_provider_path(provider), class: "btn btn-ghost" %>
-                <%= button_to "Удалить", ai_provider_path(provider), method: :delete, form: { data: { turbo_confirm: "Удалить провайдера?" } }, class: "btn btn-danger" %>
+                <%= link_to t(".edit"), edit_ai_provider_path(provider), class: "btn btn-ghost" %>
+                <%= button_to t("common.delete"), ai_provider_path(provider), method: :delete, form: { data: { turbo_confirm: t(".confirm_delete") } }, class: "btn btn-danger" %>
               </div>
             </td>
           </tr>
@@ -34,7 +34,7 @@
     </table>
   <% else %>
     <div class="empty-state">
-      Пока нет ни одного провайдера. Добавьте OpenAI, Anthropic или любого кастомного — ансамбль начнёт работать.
+      <%= t(".empty") %>
     </div>
   <% end %>
 </div>

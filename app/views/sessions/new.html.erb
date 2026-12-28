@@ -1,23 +1,23 @@
 <div class="card auth-card">
-  <h2>Вход</h2>
-  <p class="stat-label">Подтвердите email и пароль от ансамбля.</p>
+  <h2><%= t(".title") %></h2>
+  <p class="stat-label"><%= t(".subtitle") %></p>
 
   <%= form_with scope: :session, url: login_path, class: "form" do |f| %>
     <div>
-      <%= f.label :email, "Email" %>
+      <%= f.label :email, t(".email") %>
       <%= f.email_field :email, required: true %>
     </div>
 
     <div>
-      <%= f.label :password, "Пароль" %>
+      <%= f.label :password, t(".password") %>
       <%= f.password_field :password, required: true %>
     </div>
 
-    <%= f.submit "Войти", class: "btn btn-primary" %>
+    <%= f.submit t(".submit"), class: "btn btn-primary" %>
   <% end %>
 
   <p style="margin-top: 16px;">
-    Нет аккаунта?
-    <%= link_to "Регистрация", signup_path, class: "btn btn-ghost" %>
+    <%= t(".no_account") %>
+    <%= link_to t(".signup"), signup_path, class: "btn btn-ghost" %>
   </p>
 </div>

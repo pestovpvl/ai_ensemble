@@ -1,11 +1,11 @@
 <section class="section-title">
-  <h2>Сессии</h2>
-  <p class="stat-label">Оркестрации запросов и ответы ансамбля</p>
+  <h2><%= t(".title") %></h2>
+  <p class="stat-label"><%= t(".subtitle") %></p>
 </section>
 
 <div class="grid grid-2">
   <div class="card">
-    <h3>История</h3>
+    <h3><%= t(".history") %></h3>
     <% if @chat_sessions.any? %>
       <ul class="features-list">
         <% @chat_sessions.each do |session| %>
@@ -14,27 +14,27 @@
               <div>
                 <strong><%= link_to session.title, chat_session_path(session) %></strong><br>
                 <span class="stat-label">
-                  Сообщений: <%= session.chat_messages.size %> · Обновлено <%= session.updated_at.strftime("%d %b %H:%M") %>
+                  <%= t("common.message_meta", count: session.chat_messages.size, updated: l(session.updated_at, format: :short_stamp)) %>
                 </span>
               </div>
-              <%= button_to "Удалить", chat_session_path(session), method: :delete, form: { data: { turbo_confirm: "Удалить сессию?" } }, class: "btn btn-danger" %>
+              <%= button_to t("common.delete"), chat_session_path(session), method: :delete, form: { data: { turbo_confirm: t(".confirm_delete") } }, class: "btn btn-danger" %>
             </div>
           </li>
         <% end %>
       </ul>
     <% else %>
-      <div class="empty-state">История пуста — создайте первую сессию.</div>
+      <div class="empty-state"><%= t(".empty") %></div>
     <% end %>
   </div>
 
   <div class="card">
-    <h3>Новая сессия</h3>
+    <h3><%= t(".new_session") %></h3>
     <%= form_with model: @new_chat_session, url: chat_sessions_path, class: "form" do |f| %>
       <div>
-        <%= f.label :title, "Название" %>
-        <%= f.text_field :title, placeholder: "Например, «План релиза 0.1»" %>
+        <%= f.label :title, t(".name") %>
+        <%= f.text_field :title, placeholder: t(".placeholder") %>
       </div>
-      <%= f.submit "Создать", class: "btn btn-primary" %>
+      <%= f.submit t(".submit"), class: "btn btn-primary" %>
     <% end %>
   </div>
 </div>

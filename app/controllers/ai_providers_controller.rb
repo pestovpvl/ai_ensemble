@@ -20,7 +20,7 @@ class AiProvidersController < ApplicationController
     @ai_provider.build_api_key unless @ai_provider.api_key
 
     if @ai_provider.save
-      redirect_to ai_providers_path, notice: "Новый провайдер подключён."
+      redirect_to ai_providers_path, notice: t("flash.provider_created")
     else
       render :new, status: :unprocessable_entity
     end
@@ -28,7 +28,7 @@ class AiProvidersController < ApplicationController
 
   def update
     if @ai_provider.update(ai_provider_params(allow_blank_key: true))
-      redirect_to ai_providers_path, notice: "Провайдер обновлён."
+      redirect_to ai_providers_path, notice: t("flash.provider_updated")
     else
       render :edit, status: :unprocessable_entity
     end
@@ -36,7 +36,7 @@ class AiProvidersController < ApplicationController
 
   def destroy
     @ai_provider.destroy
-    redirect_to ai_providers_path, notice: "Провайдер удалён."
+    redirect_to ai_providers_path, notice: t("flash.provider_destroyed")
   end
 
   private

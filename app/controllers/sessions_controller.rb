@@ -10,16 +10,16 @@ class SessionsController < ApplicationController
     if user&.authenticate(session_params[:password])
       reset_session
       session[:user_id] = user.id
-      redirect_to dashboard_path, notice: "С возвращением, #{user.display_handle}!"
+      redirect_to dashboard_path, notice: t("flash.welcome_back", name: user.display_handle)
     else
-      flash.now[:alert] = "Неверный email или пароль."
+      flash.now[:alert] = t("flash.invalid_credentials")
       render :new, status: :unprocessable_entity
     end
   end
 
   def destroy
     reset_session
-    redirect_to root_path, notice: "Вы вышли из аккаунта."
+    redirect_to root_path, notice: t("flash.signed_out")
   end
 
   private
@@ -31,6 +31,6 @@ class SessionsController < ApplicationController
   def redirect_if_signed_in
     return unless signed_in?
 
-    redirect_to dashboard_path, notice: "Вы уже вошли в систему."
+    redirect_to dashboard_path, notice: t("flash.already_signed_in")
   end
 end

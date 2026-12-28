@@ -1,31 +1,213 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
 en:
-  hello: "Hello world"
+  locale_name: "English"
+  layouts:
+    application:
+      title: "Ai Ensemble"
+  shared:
+    navbar:
+      home: "Home"
+      dashboard: "Dashboard"
+      sessions: "Sessions"
+      providers: "Providers"
+      logout: "Log out"
+      login: "Log in"
+      signup: "Sign up"
+      language: "Language"
+  theme:
+    to_light: "🌙 Light theme"
+    to_dark: "☀️ Dark theme"
+  roles:
+    user: "User"
+    agent: "Agent"
+    ensemble: "Orchestrator"
+    system: "System"
+  flash:
+    login_required: "Please log in to continue."
+    already_signed_in: "You're already logged in."
+    welcome_back: "Welcome back, %{name}!"
+    invalid_credentials: "Invalid email or password."
+    signed_out: "You've been logged out."
+    signed_up: "Welcome! Your account has been created."
+    provider_created: "Provider connected."
+    provider_updated: "Provider updated."
+    provider_destroyed: "Provider deleted."
+    session_created: "New session created."
+    session_destroyed: "Session deleted."
+    ensemble_replied: "The ensemble has replied."
+    ensemble_failed: "Couldn't generate the ensemble's answer. Please try again."
+  chat_session:
+    default_title: "Session #%{number}"
+  common:
+    message_meta: "Messages: %{count} · Updated %{updated}"
+    delete: "Delete"
+    back: "Back"
+    none: "—"
+  home:
+    index:
+      hero_title: "AI Ensemble — a team of models that explains its own decisions."
+      hero_text: "Send one request to several LLMs, collect their intermediate answers, and get back a transparent, well-reasoned result from the orchestrator."
+      open_dashboard: "Open dashboard"
+      create_account: "Create account"
+      view_sessions: "View sessions"
+      stat_providers: "Connected providers"
+      stat_sessions: "Active sessions"
+      stat_messages: "Messages in history"
+      why_title: "Why an ensemble?"
+      why_subtitle: "each agent solves a subtask, the orchestrator explains the result"
+      parallel_title: "Parallel work"
+      parallel_text: "Connect as many LLM providers as you need — the platform sends requests asynchronously and keeps track of timing."
+      aggregation_title: "Aggregation"
+      aggregation_text: "A dedicated lead agent collects the answers, flags agreements and contradictions, and writes a single response."
+      report_title: "Transparent report"
+      report_text: "See the full trail: which agents took part, which arguments were used, and what made it into the final answer."
+      mvp_title: "MVP roadmap"
+      features_title: "Features"
+      features:
+        - "Connect any LLM with an API key."
+        - "Asynchronous worker agents (Redis + Sidekiq)."
+        - "An orchestrator that explains its reasoning."
+        - "UI with chats, statuses, and per-agent logs."
+        - "Request history export."
+      process_title: "How it works"
+      step1_title: "1. Set up providers"
+      step1_text: "add keys for OpenAI, Anthropic, Gemini, and more."
+      step2_title: "2. Start a session"
+      step2_text: "the orchestrator sends the task to every agent at once."
+      step3_title: "3. Collect the answer"
+      step3_text: "each agent leaves notes; the result is saved to history."
+  dashboard:
+    index:
+      greeting: "Hi, %{name}!"
+      new_session: "New session"
+      providers: "Providers"
+      providers_hint: "models connected"
+      sessions: "Sessions"
+      sessions_hint: "in history"
+      messages: "Messages"
+      messages_hint: "ensemble logs"
+      connected_providers: "Connected providers"
+      add: "Add"
+      name: "Name"
+      model: "Model"
+      api: "API"
+      no_providers: "Add at least one provider to run the ensemble."
+      recent_sessions: "Recent sessions"
+      all: "All"
+      no_sessions: "No sessions yet — start a new one."
+      latest_messages: "Latest ensemble messages"
+      no_messages: "No messages yet — time to ask your first question."
+  sessions:
+    new:
+      title: "Log in"
+      subtitle: "Enter your email and password."
+      email: "Email"
+      password: "Password"
+      submit: "Log in"
+      no_account: "Don't have an account?"
+      signup: "Sign up"
+  users:
+    new:
+      title: "Sign up"
+      subtitle: "Create an account to manage your ensemble."
+      email: "Email"
+      password: "Password"
+      password_confirmation: "Confirm password"
+      submit: "Create account"
+      have_account: "Already have an account?"
+      login: "Log in"
+  ai_providers:
+    form:
+      name: "Provider name"
+      model: "Model"
+      endpoint: "API endpoint"
+      api_key: "API key"
+      submit: "Save"
+    edit:
+      title: "Edit provider"
+    new:
+      title: "New provider"
+    index:
+      title: "Connected providers"
+      add: "Add provider"
+      name: "Name"
+      model: "Model"
+      endpoint: "Endpoint"
+      api_key: "API key"
+      key_missing: "not set"
+      edit: "Edit"
+      confirm_delete: "Delete this provider?"
+      empty: "No providers yet. Add OpenAI, Anthropic, or any custom one to get the ensemble going."
+  chat_sessions:
+    index:
+      title: "Sessions"
+      subtitle: "Request orchestrations and ensemble answers"
+      history: "History"
+      confirm_delete: "Delete this session?"
+      empty: "Nothing here yet — create your first session."
+      new_session: "New session"
+      name: "Title"
+      placeholder: "e.g. “Release 0.1 plan”"
+      submit: "Create"
+    show:
+      back: "Back to list"
+      dashboard: "Dashboard"
+      empty: "No messages yet — ask the ensemble your first question."
+      send_title: "Send a request"
+      message: "Message"
+      placeholder: "Describe what you need…"
+      submit: "Send"
+  chat:
+    error_prefix: "⚠️ Error:"
+    provider_unavailable: "⚠️ %{name}: unable to produce response (%{error})."
+    orchestrator:
+      fallback_intro: "The orchestrator couldn't reach a model, so it's combining the answers manually."
+      request: "Request: \"%{prompt}\""
+      fallback_conclusion: "Bottom line: pick the most convincing approach and note which steps need extra verification."
+    simulator:
+      personas:
+        - codename: "Systems Architect"
+          tone: "methodical engineer"
+          focus: "solution structure"
+          signature: "Breaks the goal into components and assigns agent responsibilities."
+        - codename: "Product Strategist"
+          tone: "pragmatic business mind"
+          focus: "user value"
+          signature: "Ties technical decisions to business outcomes."
+        - codename: "Quality Watcher"
+          tone: "meticulous reviewer"
+          focus: "risks and testability"
+          signature: "Finds gaps and adds feedback loops."
+      insights:
+        - "split the task into short iterations"
+        - "set metrics for each agent"
+        - "define input/output contracts"
+        - "prepare a fallback for empty responses"
+        - "trace every intermediate step"
+        - "make the aggregator explainable"
+      agent_message: |
+        [%{provider} · %{codename}]
+        Model: %{model}. %{tone} take on the request: "%{prompt}".
+
+        1. %{focus}
+        2. Tactical step: %{insight}.
+        3. User outcome: clear separation of responsibilities and feedback on every agent.
+
+        → Agent verdict: keep the main decision flow asynchronous, and have the aggregator
+        run a quick sanity check before returning the combined answer.
+      ensemble_message: |
+        🤝 Ensemble orchestrator
+        Request: "%{prompt}"
+
+        %{bullets}
+
+        Overall plan:
+        1. Sync agents through a task queue and response contracts.
+        2. Let the aggregator act as editor: compare versions, extract shared insights, and send the result.
+        3. Keep the exchange history so the next cycle can reuse the conclusions.
+
+        You get a combined answer plus a transparent report of how it was reached.
+      anonymous_provider: "Anonymous provider"
+      empty_prompt: "no request"
+  time:
+    formats:
+      short_stamp: "%d %b %H:%M"

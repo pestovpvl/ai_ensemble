@@ -1,6 +1,8 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
+  static values = { lightLabel: String, darkLabel: String }
+
   connect() {
     this.applyTheme(this.storedTheme || "dark")
   }
@@ -15,7 +17,7 @@ export default class extends Controller {
     document.body.classList.remove("theme-dark", "theme-light")
     document.body.classList.add(`theme-${theme}`)
     localStorage.setItem("preferredTheme", theme)
-    this.element.textContent = theme === "dark" ? "🌙 Светлая тема" : "☀️ Тёмная тема"
+    this.element.textContent = theme === "dark" ? this.lightLabelValue : this.darkLabelValue
   }
 
   get storedTheme() {

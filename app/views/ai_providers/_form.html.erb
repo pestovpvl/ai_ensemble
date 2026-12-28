@@ -2,26 +2,26 @@
 
 <%= form_with model: provider, class: "form" do |f| %>
   <div>
-    <%= f.label :name, "Название провайдера" %>
+    <%= f.label :name, t(".name") %>
     <%= f.text_field :name, placeholder: "OpenAI, Anthropic…" %>
   </div>
 
   <div>
-    <%= f.label :model_identifier, "Модель" %>
+    <%= f.label :model_identifier, t(".model") %>
     <%= f.text_field :model_identifier, placeholder: "gpt-4o-mini, claude-3.5…" %>
   </div>
 
   <div>
-    <%= f.label :api_endpoint, "API endpoint" %>
+    <%= f.label :api_endpoint, t(".endpoint") %>
     <%= f.url_field :api_endpoint, placeholder: "https://api.openai.com/v1/chat/completions" %>
   </div>
 
   <%= f.fields_for :api_key do |api_form| %>
     <div>
-      <%= api_form.label :key, "API ключ" %>
+      <%= api_form.label :key, t(".api_key") %>
       <%= api_form.password_field :key, placeholder: "sk-..." %>
     </div>
   <% end %>
 
-  <%= f.submit "Сохранить", class: "btn btn-primary" %>
+  <%= f.submit t(".submit"), class: "btn btn-primary" %>
 <% end %>

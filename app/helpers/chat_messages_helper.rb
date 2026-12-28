@@ -1,13 +1,10 @@
 module ChatMessagesHelper
-  ROLE_LABELS = {
-    "user" => "Пользователь",
-    "agent" => "Агент",
-    "ensemble" => "Оркестратор",
-    "system" => "Система"
-  }.freeze
-
   def message_role_label(message)
-    ROLE_LABELS.fetch(message.role, message.role)
+    t("roles.#{message.role}", default: message.role.to_s)
+  end
+
+  def message_timestamp(time)
+    l(time, format: :short_stamp)
   end
 
   def agent_summary_title(message)

@@ -10,22 +10,30 @@
   </div>
 
   <div class="nav-links">
-    <%= link_to "Главная", root_path, class: "btn btn-ghost" %>
+    <span class="locale-switcher" aria-label="<%= t(".language") %>">
+      <% I18n.available_locales.each do |locale| %>
+        <%= link_to locale.to_s.upcase, url_for(request.query_parameters.merge(locale: locale)),
+              class: ["btn btn-ghost", ("active" if locale == I18n.locale)],
+              title: t("locale_name", locale: locale), lang: locale,
+              aria: { current: (locale == I18n.locale ? "true" : nil) } %>
+      <% end %>
+    </span>
+    <%= link_to t(".home"), root_path, class: "btn btn-ghost" %>
 
     <% if signed_in? %>
-      <%= link_to "Дашборд", dashboard_path, class: "btn btn-ghost" %>
-      <%= link_to "Сессии", chat_sessions_path, class: "btn btn-ghost" %>
-      <%= link_to "Провайдеры", ai_providers_path, class: "btn btn-ghost" %>
-      <button class="btn btn-ghost" data-controller="theme" data-action="click->theme#toggle">
-        🌙 Светлая тема
+      <%= link_to t(".dashboard"), dashboard_path, class: "btn btn-ghost" %>
+      <%= link_to t(".sessions"), chat_sessions_path, class: "btn btn-ghost" %>
+      <%= link_to t(".providers"), ai_providers_path, class: "btn btn-ghost" %>
+      <button class="btn btn-ghost" data-controller="theme" data-action="click->theme#toggle" data-theme-light-label-value="<%= t("theme.to_light") %>" data-theme-dark-label-value="<%= t("theme.to_dark") %>">
+        <%= t("theme.to_light") %>
       </button>
-      <%= button_to "Выйти", logout_path, method: :delete, class: "btn btn-danger", form: { data: { turbo: false } } %>
+      <%= button_to t(".logout"), logout_path, method: :delete, class: "btn btn-danger", form: { data: { turbo: false } } %>
     <% else %>
-      <button class="btn btn-ghost" data-controller="theme" data-action="click->theme#toggle">
-        🌙 Светлая тема
+      <button class="btn btn-ghost" data-controller="theme" data-action="click->theme#toggle" data-theme-light-label-value="<%= t("theme.to_light") %>" data-theme-dark-label-value="<%= t("theme.to_dark") %>">
+        <%= t("theme.to_light") %>
       </button>
-      <%= link_to "Войти", login_path, class: "btn btn-ghost" %>
-      <%= link_to "Регистрация", signup_path, class: "btn btn-primary" %>
+      <%= link_to t(".login"), login_path, class: "btn btn-ghost" %>
+      <%= link_to t(".signup"), signup_path, class: "btn btn-primary" %>
     <% end %>
   </div>
 </nav>

@@ -2,10 +2,10 @@
 
 one:
   content: MyText
-  role: MyString
+  role: user
   chat_session: one
 
 two:
   content: MyText
-  role: MyString
+  role: user
   chat_session: two
