@@ -8,6 +8,6 @@ class AiProvider < ApplicationRecord
   validates :api_endpoint, format: URI::DEFAULT_PARSER.make_regexp(%w[ http https ]), allow_blank: true
 
   def short_label
-    [name, model_identifier].compact.join(" · ")
+    [ name, model_identifier ].compact.join(" · ")
   end
 end
