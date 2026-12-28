@@ -14,7 +14,7 @@ Ask one question and get answers from several language models at once: OpenAI, A
 
 ![Providers](docs/screenshot-providers.webp)
 
-The interface is in Russian.
+The interface is available in English and Russian (EN / RU switch in the top bar).
 
 ## Stack
 
